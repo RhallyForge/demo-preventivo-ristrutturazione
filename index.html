@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Calcolatore Preventivo Ristrutturazione</title>
+  <style>
+    :root{--bg:#f4f6f9;--card:#fff;--primary:#1d4ed8;--primary-dark:#1e40af;--accent:#16a34a;--accent-dark:#15803d;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--soft:#eff6ff;}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+    body{background:var(--bg);color:var(--text);padding:0 16px 32px;line-height:1.5;}
+    .demo-bar{background:#0f172a;color:#fff;text-align:center;font-size:12.5px;padding:8px 12px;margin:0 -16px 24px;letter-spacing:0.3px;}
+    .demo-bar strong{color:#60a5fa;}
+    .container{max-width:980px;margin:0 auto;}
+    .header{text-align:center;margin-bottom:24px;}
+    .badge{display:inline-block;background:var(--soft);color:var(--primary);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;margin-bottom:10px;}
+    .header h1{font-size:28px;font-weight:800;margin-bottom:8px;}
+    .header p{color:var(--muted);font-size:15px;max-width:640px;margin:0 auto;}
+    .grid{display:grid;grid-template-columns:1.25fr 0.95fr;gap:20px;align-items:start;}
+    @media(max-width:820px){.grid{grid-template-columns:1fr;}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(15,23,42,0.05);}
+    .section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:12px;}
+    .field{margin-bottom:22px;}
+    .label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+    .label-row label{font-weight:600;font-size:15px;}
+    .mq-val{font-size:22px;font-weight:800;color:var(--primary);}
+    input[type="range"]{width:100%;accent-color:var(--primary);height:6px;cursor:pointer;}
+    .range-marks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;}
+    .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media(max-width:480px){.options-grid{grid-template-columns:1fr;}}
+    .opt-btn{border:1.5px solid var(--border);background:#fff;border-radius:10px;padding:12px;text-align:left;cursor:pointer;transition:all .15s;}
+    .opt-btn:hover{border-color:var(--primary);background:#f8fafc;}
+    .opt-btn.active{border-color:var(--primary);background:var(--soft);box-shadow:0 0 0 1px var(--primary);}
+    .opt-btn strong{display:block;font-size:14px;color:var(--text);}
+    .opt-btn span{font-size:12px;color:var(--muted);}
+    .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media(max-width:480px){.checks{grid-template-columns:1fr;}}
+    .check-item{display:flex;align-items:center;gap:10px;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;font-weight:500;user-select:none;}
+    .check-item input{width:16px;height:16px;accent-color:var(--primary);}
+    .summary-card{position:sticky;top:20px;border:2px solid var(--primary);}
+    .price-box{background:var(--soft);border-radius:12px;padding:18px;text-align:center;margin-bottom:18px;}
+    .price-label{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--primary);}
+    .price-range{font-size:28px;font-weight:900;margin:4px 0;}
+    .time-est{font-size:13px;color:var(--muted);}
+    .breakdown{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin-bottom:18px;}
+    .b-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;}
+    .b-row:last-child{margin-bottom:0;}
+    .b-row span:first-child{color:var(--muted);}
+    .b-row span:last-child{font-weight:600;}
+    .lead-inputs{display:grid;gap:10px;margin-bottom:14px;}
+    .lead-inputs input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;}
+    .btn{width:100%;padding:13px 16px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;}
+    .btn-wa{background:var(--accent);color:#fff;margin-bottom:10px;}
+    .btn-wa:hover{background:var(--accent-dark);}
+    .btn-mail{background:var(--primary);color:#fff;}
+    .btn-mail:hover{background:var(--primary-dark);}
+    .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px;}
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);align-items:center;justify-content:center;padding:16px;z-index:999;}
+    .modal{background:#fff;max-width:460px;width:100%;border-radius:14px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.2);}
+    .modal h3{font-size:17px;margin-bottom:10px;color:var(--primary);}
+    .modal pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;color:var(--text);background:#f8fafc;border:1px solid var(--border);padding:12px;border-radius:8px;margin-bottom:16px;}
+  </style>
+</head>
+<body>
+  <div class="demo-bar"><strong>VERSIONE DEMO</strong> — Valori dimostrativi • Invio WhatsApp/Email disabilitato in anteprima</div>
+  <div class="container">
+    <div class="header">
+      <div class="badge">Anteprima Interattiva • Personalizzabile su misura</div>
+      <h1>Calcola la Stima della tua Ristrutturazione</h1>
+      <p>Seleziona superficie, tipo di intervento e impianti: ottieni subito una fascia di costo indicativa e richiedi il sopralluogo con un clic.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="field">
+          <div class="label-row"><label for="mq">Superficie indicativa</label><span class="mq-val"><span id="mqD">85</span> mq</span></div>
+          <input type="range" id="mq" min="25" max="220" step="5" value="85" />
+          <div class="range-marks"><span>25 mq</span><span>100 mq</span><span>220 mq</span></div>
+        </div>
+        <div class="field">
+          <div class="section-title">1. Tipo di intervento</div>
+          <div class="options-grid" id="tG">
+            <button type="button" class="opt-btn active" data-type="completa"><strong>Chiavi in mano</strong><span>Ristrutturazione completa</span></button>
+            <button type="button" class="opt-btn" data-type="parziale"><strong>Parziale / Zona giorno</strong><span>Pavimenti, pareti e finiture</span></button>
+            <button type="button" class="opt-btn" data-type="bagno"><strong>Rifacimento Bagno</strong><span>Impianto, rivestimenti e sanitari</span></button>
+            <button type="button" class="opt-btn" data-type="cucina"><strong>Rifacimento Cucina</strong><span>Impianti, rasatura e pavimentazione</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="section-title">2. Livello finiture</div>
+          <div class="tier-grid" id="rG">
+            <button type="button" class="opt-btn" data-tier="standard"><strong>Standard</strong><span>Funzionale</span></button>
+            <button type="button" class="opt-btn active" data-tier="medio"><strong>Comfort</strong><span>Più richiesto</span></button>
+            <button type="button" class="opt-btn" data-tier="premium"><strong>Premium</strong><span>Design / Su misura</span></button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <div class="section-title">3. Lavorazioni e impianti inclusi</div>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" id="o1" checked /> Impianto elettrico certificato</label>
+            <label class="check-item"><input type="checkbox" id="o2" checked /> Impianto idraulico / termico</label>
+            <label class="check-item"><input type="checkbox" id="o3" /> Predisposizione clima</label>
+            <label class="check-item"><input type="checkbox" id="o4" /> Sostituzione infissi</label>
+            <label class="check-item"><input type="checkbox" id="o5" checked /> Pratiche CILA / Tecnico</label>
+            <label class="check-item"><input type="checkbox" id="o6" checked /> Tinteggiatura completa</label>
+          </div>
+        </div>
+      </div>
+      <div class="card summary-card">
+        <div class="price-box">
+          <div class="price-label">Stima indicativa (Demo)</div>
+          <div class="price-range" id="pR">€ 0 – € 0</div>
+          <div class="time-est" id="tE">Durata stimata: --</div>
+        </div>
+        <div class="breakdown">
+          <div class="b-row"><span>Opere edili e finiture</span><span id="bE">€ 0</span></div>
+          <div class="b-row"><span>Impianti selezionati</span><span id="bI">€ 0</span></div>
+          <div class="b-row"><span>Extra / Infissi / Pratiche</span><span id="bX">€ 0</span></div>
+        </div>
+        <div class="lead-inputs">
+          <input type="text" id="lN" placeholder="Il tuo nome (opzionale)" />
+          <input type="text" id="lZ" placeholder="Zona / Comune dell'immobile" />
+        </div>
+        <button type="button" class="btn btn-wa" id="bW">Invia stima su WhatsApp per sopralluogo</button>
+        <button type="button" class="btn btn-mail" id="bM">Richiedi preventivo dettagliato via Email</button>
+        <p class="note">Versione dimostrativa. Nella versione finale vengono configurati il vostro logo, colori, listino al mq e contatti diretti.</p>
+      </div>
+    </div>
+  </div>
+  <div class="modal-bg" id="modal">
+    <div class="modal">
+      <h3 id="mTitle">Anteprima Demo</h3>
+      <pre id="mBody"></pre>
+      <button type="button" class="btn btn-mail" id="mClose">Chiudi anteprima</button>
+    </div>
+  </div>
+  <script>eval(atob("KGZ1bmN0aW9uKCl7dmFyIHM9e21xOjg1LHQ6ImNvbXBsZXRhIixyOiJtZWRpbyJ9O3ZhciBiPXtjb21wbGV0YTo3MjAscGFyemlhbGU6MzkwLGJhZ25vOjAsY3VjaW5hOjB9O3ZhciBmPXtiYWdubzo2ODAwLGN1Y2luYTo1OTAwfTt2YXIgbT17c3RhbmRhcmQ6MC44OCxtZWRpbzoxLjAscHJlbWl1bToxLjI0fTtmdW5jdGlvbiBmbXQobil7dmFyIHY9TWF0aC5yb3VuZChuLzEwMCkqMTAwO3JldHVybiB2PyLigqwgIit2LnRvTG9jYWxlU3RyaW5nKCJpdC1JVCIpOiLigqwgMCI7fWZ1bmN0aW9uICQoaWQpe3JldHVybiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7fWZ1bmN0aW9uIGNhbGMoKXt2YXIgcT1zLm1xLHU9bVtzLnJdLGZsPShzLnQ9PT0iYmFnbm8ifHxzLnQ9PT0iY3VjaW5hIik7dmFyIGU9Zmw/ZltzLnRdKnU6cSpiW3MudF0qdSxpPTAseD0wO2lmKCQoIm8xIikuY2hlY2tlZClpKz1mbD8xNDAwOnEqNjg7aWYoJCgibzIiKS5jaGVja2VkKWkrPWZsPzE5MDA6cSo3NTtpZigkKCJvMyIpLmNoZWNrZWQpaSs9Zmw/MTEwMDpNYXRoLm1heCgxNjAwLHEqMzIpO2lmKCQoIm80IikuY2hlY2tlZCl4Kz1mbD8xODAwOnEqOTU7aWYoJCgibzUiKS5jaGVja2VkKXgrPTE0NTA7aWYoJCgibzYiKS5jaGVja2VkKXgrPWZsPzY1MDpxKjIyO3ZhciB0b3Q9ZStpK3gsbW49dG90KjAuOTIsbXg9dG90KjEuMTI7dmFyIHc9Zmw/IjLigJMzIHNldHRpbWFuZSI6cTw9NzA/IjXigJM3IHNldHRpbWFuZSI6cTw9MTIwPyI44oCTMTEgc2V0dGltYW5lIjoiMTLigJMxNiBzZXR0aW1hbmUiOyQoIm1xRCIpLnRleHRDb250ZW50PXE7JCgicFIiKS50ZXh0Q29udGVudD1mbXQobW4pKyIg4oCTICIrZm10KG14KTskKCJ0RSIpLnRleHRDb250ZW50PSJEdXJhdGEgc3RpbWF0YSBsYXZvcmk6ICIrdzskKCJiRSIpLnRleHRDb250ZW50PWZtdChlKTskKCJiSSIpLnRleHRDb250ZW50PWZtdChpKTskKCJiWCIpLnRleHRDb250ZW50PWZtdCh4KTtyZXR1cm4ge21uOmZtdChtbiksbXg6Zm10KG14KX07fWZ1bmN0aW9uIGRlbW9BbGVydChjaCl7dmFyIHI9Y2FsYygpO3ZhciBubT0kKCJsTiIpLnZhbHVlLnRyaW0oKXx8Ik1hcmlvIFJvc3NpIjt2YXIgem49JCgibFoiKS52YWx1ZS50cmltKCl8fCJab25hIGNsaWVudGUiOyQoIm1UaXRsZSIpLnRleHRDb250ZW50PSJBbnRlcHJpbWEgaW52aW8gIitjaCsiIChNb2RhbGl0w6AgRGVtbykiOyQoIm1Cb2R5IikudGV4dENvbnRlbnQ9Ik5lbGxhIHZlcnNpb25lIGF0dGl2YXRhIHN1bCB2b3N0cm8gc2l0bywgcXVlc3RvIHB1bHNhbnRlIGludmlhIGRpcmV0dGFtZW50ZSBhbCB2b3N0cm8gIitjaCsiIGF6aWVuZGFsZSBpbCByaWVwaWxvZ28gcHJvbnRvOlxuXG5DbGllbnRlOiAiK25tKyJcblpvbmE6ICIrem4rIlxuSW50ZXJ2ZW50bzogIitzLnQudG9VcHBlckNhc2UoKSsiICgiK3MubXErIiBtcSwgZmluaXR1cmUgIitzLnIrIilcblN0aW1hIGluZGljYXRpdmE6ICIrci5tbisiIOKAkyAiK3IubXg7JCgibW9kYWwiKS5zdHlsZS5kaXNwbGF5PSJmbGV4Ijt9JCgibXEiKS5hZGRFdmVudExpc3RlbmVyKCJpbnB1dCIsZnVuY3Rpb24oZSl7cy5tcT1wYXJzZUludChlLnRhcmdldC52YWx1ZSwxMCk7Y2FsYygpO30pO2RvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoIiN0RyAub3B0LWJ0biIpLmZvckVhY2goZnVuY3Rpb24oYnRuKXtidG4uYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLGZ1bmN0aW9uKCl7ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgiI3RHIC5vcHQtYnRuIikuZm9yRWFjaChmdW5jdGlvbih4KXt4LmNsYXNzTGlzdC5yZW1vdmUoImFjdGl2ZSIpO30pO2J0bi5jbGFzc0xpc3QuYWRkKCJhY3RpdmUiKTtzLnQ9YnRuLmRhdGFzZXQudHlwZTtjYWxjKCk7fSk7fSk7ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgiI3JHIC5vcHQtYnRuIikuZm9yRWFjaChmdW5jdGlvbihidG4pe2J0bi5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsZnVuY3Rpb24oKXtkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCIjckcgLm9wdC1idG4iKS5mb3JFYWNoKGZ1bmN0aW9uKHgpe3guY2xhc3NMaXN0LnJlbW92ZSgiYWN0aXZlIik7fSk7YnRuLmNsYXNzTGlzdC5hZGQoImFjdGl2ZSIpO3Mucj1idG4uZGF0YXNldC50aWVyO2NhbGMoKTt9KTt9KTtkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJpbnB1dFt0eXBlPSdjaGVja2JveCddIikuZm9yRWFjaChmdW5jdGlvbihjYil7Y2IuYWRkRXZlbnRMaXN0ZW5lcigiY2hhbmdlIixjYWxjKTt9KTskKCJiVyIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIixmdW5jdGlvbigpe2RlbW9BbGVydCgiV2hhdHNBcHAiKTt9KTskKCJiTSIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIixmdW5jdGlvbigpe2RlbW9BbGVydCgiRW1haWwiKTt9KTskKCJtQ2xvc2UiKS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsZnVuY3Rpb24oKXskKCJtb2RhbCIpLnN0eWxlLmRpc3BsYXk9Im5vbmUiO30pOyQoIm1vZGFsIikuYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLGZ1bmN0aW9uKGUpe2lmKGUudGFyZ2V0PT09JCgibW9kYWwiKSkkKCJtb2RhbCIpLnN0eWxlLmRpc3BsYXk9Im5vbmUiO30pO2NhbGMoKTt9KSgpOw=="));</script>
+</body>
+</html>
